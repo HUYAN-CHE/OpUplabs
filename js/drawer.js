@@ -54,11 +54,9 @@ function renderSidebar() {
                     <div class="drawer-logo">UpLabs</div>
                     <nav class="drawer-nav">
                         <a href="index.html" id="drawerWork"><span class="drawer-link-num">01</span><span class="drawer-link-text">Product</span></a>
-                        <a id="drawerConsulting"><span class="drawer-link-num">02</span><span class="drawer-link-text">Consulting</span></a>
-                        <a id="drawerBrandDesign"><span class="drawer-link-num">03</span><span class="drawer-link-text">Brand Design</span></a>
-                        <a id="drawerServices"><span class="drawer-link-num">04</span><span class="drawer-link-text">Services</span></a>
-                        <a id="drawerAboutMe"><span class="drawer-link-num">05</span><span class="drawer-link-text">About Me</span></a>
-                        <a href="contact.html" id="drawerContact"><span class="drawer-link-num">06</span><span class="drawer-link-text">Contact</span></a>
+                        <a href="brand.html" id="drawerBrandDesign"><span class="drawer-link-num">02</span><span class="drawer-link-text">Brand Services</span></a>
+                        <a href="about.html" id="drawerAboutMe"><span class="drawer-link-num">03</span><span class="drawer-link-text">About Me</span></a>
+                        <a href="contact.html" id="drawerContact"><span class="drawer-link-num">04</span><span class="drawer-link-text">Contact</span></a>
                     </nav>
                 </div>
             </div>
@@ -96,6 +94,8 @@ function renderSidebar() {
         scrollTopIcon.addEventListener('click', scrollToTop);
     }
 
+    if (typeof applyI18n === 'function') applyI18n();
+
     // Drawer overlay click to close
     const overlay = document.querySelector('.drawer-overlay');
     if (overlay) {
@@ -103,9 +103,8 @@ function renderSidebar() {
     }
 }
 
-// Auto-render on page load
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', renderSidebar);
-} else {
+if (document.getElementById('sidebarContainer') || document.readyState !== 'loading') {
     renderSidebar();
+} else {
+    document.addEventListener('DOMContentLoaded', renderSidebar);
 }

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UpLabs</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/drawer.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/trigger.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="container">
+        <div id="sidebarContainer"></div>
+
+        <div class="main">
+            <div class="top-bar">
+                <div class="top-bar-left" id="topBarLeft">UpLabs · 品牌服务</div>
+                <button class="nav-toggle" id="navToggle" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <div class="top-bar-right" id="topBarRight">
+                    <a href="index.html" id="navWork">Work</a>
+                    <a href="brand.html" id="navBrandDesign">品牌服务</a>
+                    <a href="about.html" id="navAboutMe">About Me</a>
+                    <a href="contact.html" id="navContact">Contact</a>
+                    <div class="lang-toggle">
+                        <span class="lang-option" data-lang="zh">中</span>
+                        <span class="lang-option active" data-lang="en">En</span>
+                    </div>
+                    <div class="dot"></div>
+                </div>
+            </div>
+
+            <div class="page-section" style="flex:1;border-bottom:none;">
+                <div class="page-section-inner">
+                    <h2 id="secBrandDesignTitle">品牌服务</h2>
+                    <p id="secBrandDesignDesc">经得起时间考验的完整品牌识别系统。从标志到规范手册，我们打造连贯的视觉叙事。</p>
+                </div>
+            </div>
+
+            <footer class="site-footer">
+                <span id="footerLeft">UpLabs — 2026</span>
+                <span id="footerRight">Creative Production</span>
+            </footer>
+        </div>
+    </div>
+
+    <div class="drawer-overlay"></div>
+    <script src="js/i18n.js"></script>
+    <script src="js/drawer.js"></script>
+    <script>
+        setLang = function(l) {
+            lang = l;
+            localStorage.setItem('uplabs_lang', l);
+            document.querySelectorAll('.lang-option').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === l);
+            });
+            applyI18n();
+            const topBarLeft = document.getElementById('topBarLeft');
+            if (topBarLeft) topBarLeft.textContent = l === 'zh' ? 'UpLabs · 品牌服务' : 'UpLabs · Brand Services';
+        };
+
+        document.getElementById('navToggle')?.addEventListener('click', toggleMobileNav);
+        document.querySelectorAll('.lang-option').forEach(btn => {
+            btn.addEventListener('click', () => setLang(btn.dataset.lang));
+        });
+
+        setLang(lang);
+    </script>
+</body>
+</html>

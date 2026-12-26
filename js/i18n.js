@@ -3,9 +3,7 @@ const i18n = {
     pageTitle: { zh: '向上求索', en: 'UpLabs' },
     topBarLeft: { zh: '向上求索-产品坟场', en: 'Uplabs Product Boneyard' },
     navWork: { zh: '产品', en: 'Product' },
-    navConsulting: { zh: '咨询', en: 'Consulting' },
-    navBrandDesign: { zh: '品牌设计', en: 'Brand Design' },
-    navServices: { zh: '服务', en: 'Services' },
+    navBrandDesign: { zh: '品牌服务', en: 'Brand Services' },
     navAboutMe: { zh: '关于我', en: 'About Me' },
     navContact: { zh: '联系', en: 'Contact' },
 
@@ -35,14 +33,8 @@ const i18n = {
     floatDev2: { zh: '东方瓷艺', en: 'Oriental Ceramics' },
     floatDev3: { zh: '城市实验室', en: 'Urban Lab' },
 
-    secConsultingTitle: { zh: '咨询', en: 'Consulting' },
-    secConsultingDesc: { zh: '为寻求清晰与方向的品牌提供战略性设计咨询。我们帮助你找到能与受众产生共鸣的视觉语言。', en: 'Strategic design consulting for brands seeking clarity and direction. We help you find the visual language that speaks to your audience.' },
-
-    secBrandDesignTitle: { zh: '品牌设计', en: 'Brand Design' },
+    secBrandDesignTitle: { zh: '品牌服务', en: 'Brand Services' },
     secBrandDesignDesc: { zh: '经得起时间考验的完整品牌识别系统。从标志到规范手册，我们打造连贯的视觉叙事。', en: 'Complete brand identity systems that endure. From logo to guidelines, we craft cohesive visual narratives.' },
-
-    secServicesTitle: { zh: '服务', en: 'Services' },
-    secServicesDesc: { zh: '全谱系创意服务 — 数字体验、编辑设计、产品界面与空间品牌。', en: 'A full spectrum of creative services — digital experiences, editorial design, product interfaces, and spatial branding.' },
 
     secAboutMeTitle: { zh: '关于我', en: 'About Me' },
     secAboutMeDesc: { zh: '专注于视觉设计与情感传达交叉领域的独立创意实践者。base 上海，面向全球。', en: 'Independent creative practitioner focused on the intersection of visual design and emotional communication. Based in Shanghai, working globally.' }
@@ -129,9 +121,8 @@ function applyI18n() {
     document.title = t('pageTitle');
 
     const ids = [
-        'topBarLeft','navWork','navConsulting','navBrandDesign','navServices','navAboutMe','navContact',
-        'secConsultingTitle','secConsultingDesc','secBrandDesignTitle','secBrandDesignDesc',
-        'secServicesTitle','secServicesDesc','secAboutMeTitle','secAboutMeDesc',
+        'topBarLeft','navWork','navBrandDesign','navAboutMe','navContact',
+        'secBrandDesignTitle','secBrandDesignDesc','secAboutMeTitle','secAboutMeDesc',
         'heroLabel','heroTitle','heroDesc',
         'metaExtensions','metaCategories','metaAvg',
         'thNo','thName','thCat','thRating','thUsers',
@@ -153,8 +144,7 @@ function applyI18n() {
     drawerIds.forEach(id => { const el = document.getElementById(id); if (el) el.textContent = t(id); });
 
     const drawerNavMap = [
-        ['drawerWork','navWork'], ['drawerConsulting','navConsulting'],
-        ['drawerBrandDesign','navBrandDesign'], ['drawerServices','navServices'],
+        ['drawerWork','navWork'], ['drawerBrandDesign','navBrandDesign'],
         ['drawerAboutMe','navAboutMe'], ['drawerContact','navContact']
     ];
     drawerNavMap.forEach(([id, key]) => {

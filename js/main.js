@@ -12,12 +12,10 @@ document.querySelectorAll('.nav-item').forEach(item => {
 });
 
 // Drawer nav links
-document.getElementById('drawerWork')?.addEventListener('click', toggleDrawer);
-document.getElementById('drawerConsulting')?.addEventListener('click', () => { scrollToSection('consulting'); toggleDrawer(); });
-document.getElementById('drawerBrandDesign')?.addEventListener('click', () => { scrollToSection('brandDesign'); toggleDrawer(); });
-document.getElementById('drawerServices')?.addEventListener('click', () => { scrollToSection('services'); toggleDrawer(); });
-document.getElementById('drawerAboutMe')?.addEventListener('click', () => { scrollToSection('aboutMe'); toggleDrawer(); });
-document.getElementById('drawerContact')?.addEventListener('click', () => { scrollToSection('contact'); toggleDrawer(); });
+document.getElementById('drawerWork')?.addEventListener('click', (e) => { e.preventDefault(); closeDrawer(); scrollToList(); });
+document.getElementById('drawerBrandDesign')?.addEventListener('click', closeDrawer);
+document.getElementById('drawerAboutMe')?.addEventListener('click', closeDrawer);
+document.getElementById('drawerContact')?.addEventListener('click', closeDrawer);
 
 // Sidebar elements
 document.querySelector('.sidebar-logo')?.addEventListener('click', resetFilter);
@@ -27,11 +25,9 @@ document.querySelector('.sidebar-icon.scroll-top')?.addEventListener('click', sc
 // Top bar
 document.getElementById('navToggle')?.addEventListener('click', toggleMobileNav);
 document.getElementById('navWork')?.addEventListener('click', scrollToList);
-document.getElementById('navConsulting')?.addEventListener('click', () => scrollToSection('consulting'));
-document.getElementById('navBrandDesign')?.addEventListener('click', () => scrollToSection('brandDesign'));
-document.getElementById('navServices')?.addEventListener('click', () => scrollToSection('services'));
-document.getElementById('navAboutMe')?.addEventListener('click', () => scrollToSection('aboutMe'));
-document.getElementById('navContact')?.addEventListener('click', () => scrollToSection('contact'));
+document.getElementById('navBrandDesign')?.addEventListener('click', () => { window.location.href = 'brand.html'; });
+document.getElementById('navAboutMe')?.addEventListener('click', () => { window.location.href = 'about.html'; });
+document.getElementById('navContact')?.addEventListener('click', () => { window.location.href = 'contact.html'; });
 
 // Language toggle
 document.querySelectorAll('.lang-option').forEach(btn => {

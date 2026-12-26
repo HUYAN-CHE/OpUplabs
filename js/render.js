@@ -14,8 +14,8 @@ function buildExpandHtml(p) {
         <div class="expand-layout">
             <div class="expand-left">
                 <div class="expand-left-top">
-                    <div class="expand-icon" style="background:${p.iconBg};color:${textColor};">
-                        <i class="${p.icon}"></i>
+                    <div class="expand-icon" style="${p.logo ? '' : 'background:' + p.iconBg + ';color:' + textColor + ';'}">
+                        ${p.logo ? `<img src="${p.logo}" alt="${p.displayName}" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block;">` : `<i class="${p.icon}"></i>`}
                     </div>
                     <h2 class="expand-title">${p.displayName}</h2>
                 </div>
